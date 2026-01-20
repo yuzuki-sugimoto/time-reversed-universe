@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Cosmic Idea from a Lucid Dream — Could Dark Matter Be a "Time-Reversed World"?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0a12;
+      --bg-card: #12121f;
+      --bg-card-hover: #1a1a2e;
+      --text-primary: #e8e8f0;
+      --text-secondary: #9090a8;
+      --accent-blue: #4a9eff;
+      --accent-purple: #a855f7;
+      --accent-pink: #ec4899;
+      --accent-cyan: #22d3ee;
+      --gradient-cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.8;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 60% 50%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 90% 40%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 15% 60%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 25% 90%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 35% 15%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 65% 95%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 75% 25%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 85% 65%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 95% 75%, rgba(255,255,255,0.5), transparent);
+      background-size: 200% 200%;
+      animation: twinkle 20s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title .highlight {
+      background: var(--gradient-cosmic);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards, float 2s ease-in-out infinite 1.4s;
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--text-secondary);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Article Content */
+    article {
+      padding-bottom: 120px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gradient-cosmic);
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    /* Dream intro card */
+    .dream-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dream-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      color: rgba(168, 85, 247, 0.15);
+      line-height: 1;
+    }
+
+    .dream-card p {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+    }
+
+    /* Stats highlight */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 48px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      background: var(--gradient-cosmic);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* Diagram section */
+    .diagram-container {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 40px;
+      margin: 48px 0;
+    }
+
+    .diagram-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .mobius-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .mobius-svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 48px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .timeline-item p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 32px 0;
+    }
+
+    .highlight-box h4 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent-purple);
+      margin-bottom: 12px;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    /* Note box */
+    .note-box {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 32px 0;
+      font-size: 15px;
+    }
+
+    .note-box p {
+      margin-bottom: 16px;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Comparison diagram */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+      margin: 48px 0;
+    }
+
+    .comparison-side {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .comparison-side.forward {
+      border-color: rgba(74, 158, 255, 0.3);
+    }
+
+    .comparison-side.backward {
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .comparison-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .comparison-label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .comparison-side.forward .comparison-label {
+      color: var(--accent-blue);
+    }
+
+    .comparison-side.backward .comparison-label {
+      color: var(--accent-pink);
+    }
+
+    .comparison-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .comparison-divider {
+      font-size: 24px;
+      color: var(--text-secondary);
+    }
+
+    /* Interaction diagram */
+    .interaction-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .interaction-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .interaction-card.blocked {
+      opacity: 0.6;
+    }
+
+    .interaction-card.active {
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    .interaction-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .interaction-status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .interaction-card.blocked .interaction-status {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    .interaction-card.active .interaction-status {
+      background: rgba(34, 211, 238, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .interaction-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Callout */
+    .callout {
+      display: flex;
+      gap: 16px;
+      background: rgba(74, 158, 255, 0.08);
+      border-left: 3px solid var(--accent-blue);
+      padding: 20px 24px;
+      margin: 32px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .callout-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .callout-content {
+      font-size: 15px;
+    }
+
+    .callout-content p {
+      margin-bottom: 0;
+    }
+
+    /* Collapsible */
+    .collapsible {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      margin: 32px 0;
+      overflow: hidden;
+    }
+
+    .collapsible-header {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .collapsible-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .collapsible-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .collapsible-icon {
+      font-size: 18px;
+      color: var(--text-secondary);
+      transition: transform 0.3s ease;
+    }
+
+    .collapsible.open .collapsible-icon {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .collapsible.open .collapsible-content {
+      max-height: 2000px;
+    }
+
+    .collapsible-inner {
+      padding: 0 24px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .equation {
+      font-family: 'Times New Roman', serif;
+      font-size: 16px;
+      text-align: center;
+      padding: 16px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 48px;
+      margin-top: 80px;
+    }
+
+    .author-card {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gradient-cosmic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .author-info h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .author-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Language switch */
+    .lang-switch {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .lang-switch a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .lang-switch a:hover {
+      text-decoration: underline;
+    }
+
+    /* Share section */
+    .share-section {
+      text-align: center;
+      margin-top: 60px;
+      padding: 48px;
+      background: var(--bg-card);
+      border-radius: 16px;
+    }
+
+    .share-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .share-section p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .share-btn.twitter {
+      background: #1da1f2;
+      color: white;
+    }
+
+    .share-btn.twitter:hover {
+      background: #1a91da;
+      transform: translateY(-2px);
+    }
+
+    .share-btn.reddit {
+      background: #ff4500;
+      color: white;
+    }
+
+    .share-btn.reddit:hover {
+      background: #e03d00;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison-divider {
+        transform: rotate(90deg);
+      }
+      
+      .interaction-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .author-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  
+  <header class="hero">
+    <div class="container">
+      <p class="hero-label">A Thought Experiment</p>
+      <h1 class="hero-title">
+        A Cosmic Idea from a Lucid Dream<br>
+        <span class="highlight">Could Dark Matter Be<br>a "Time-Reversed World"?</span>
+      </h1>
+      <p class="hero-subtitle">
+        While practicing lucid dreaming, I perceived—or rather, felt—the structure of the universe. A hypothesis born from that experience.
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <!-- Introduction -->
+      <section>
+        <div class="dream-card">
+          <p>
+            Time flows in both directions from the Big Bang.<br>
+            Two worlds overlap, yet remain invisible to each other.<br>
+            The whole structure is connected like a Möbius strip—
+          </p>
+        </div>
+        
+        <p>
+          I've been practicing lucid dreaming lately. Lucid dreaming is when you become aware that you're dreaming while still in the dream. Once you realize it, you can move freely within the dream world.
+        </p>
+        <p>
+          That night, I fell asleep while maintaining consciousness. Usually, I would fly around or visit places I wanted to see. But that night was different.
+        </p>
+        <p>
+          In the dream, I looked up at the sky. My perspective kept zooming out, and before I knew it, I was somewhere overlooking the entire universe.
+        </p>
+        <p>
+          "Perceived" might not be the right word—"felt" is probably more accurate. The vast flow of cosmic time, from beginning to end, seemed to pour into me all at once. And there was a sensation of something doubled, overlapping.
+        </p>
+        <p>
+          As soon as I woke up, I grabbed my phone and took notes. Just fragments of words and images. Honestly, at first I just thought, "That was a strange dream."
+        </p>
+        <p>
+          But as I researched later, I realized something. What I felt in that dream might explain the greatest mysteries of modern physics—<strong>dark matter</strong> and <strong>dark energy</strong>.
+        </p>
+      </section>
+
+      <!-- Background -->
+      <section>
+        <h2>95% of the Universe Is Invisible</h2>
+        
+        <p>
+          Let me share some background first. What we think of as "the universe"—stars, galaxies, the atoms that make up our bodies—accounts for only <strong>5%</strong> of the total universe.
+        </p>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-number">5%</div>
+            <div class="stat-label">Ordinary Matter<br>(The world we can see)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">27%</div>
+            <div class="stat-label">Dark Matter<br>(Invisible, but has gravity)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">68%</div>
+            <div class="stat-label">Dark Energy<br>(Accelerating cosmic expansion)</div>
+          </div>
+        </div>
+
+        <p>
+          Nobody actually knows what the remaining 95% is. The word "dark" literally means "invisible" and "unknown."
+        </p>
+        <p>
+          Dark matter doesn't emit light, and it doesn't collide with ordinary matter. But <strong>it does have gravity</strong>. From the rotation speeds of galaxies and the way light bends, we know for certain that "something is there."
+        </p>
+        <p>
+          Invisible, yet definitely existing—this is where my dream connects.
+        </p>
+      </section>
+
+      <!-- Core Idea -->
+      <section>
+        <h2>What I Felt in the Dream</h2>
+        
+        <p>
+          I tried to put into words the cosmic structure I felt in the dream. Let me explain as faithfully as I can.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>1. Time Flows in Both Directions</h3>
+            <p>Starting from the Big Bang, time flows not only "toward the future" but also "toward the past." We live in the forward time axis, but another world exists in the backward time axis.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>2. Two Worlds Overlap</h3>
+            <p>The forward world and backward world exist overlapping in the same space. Like a quantum superposition.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>3. They Cannot See Each Other Directly</h3>
+            <p>The backward time axis world is invisible to us through light. But gravity is felt between both worlds.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>4. The Whole Is Connected Like a Möbius Strip</h3>
+            <p>Forward and backward—the two time axes eventually reconnect somewhere. The entire universe has a closed structure like a Möbius strip.</p>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p>
+            Let me clarify what I mean by "time-reversed world."
+          </p>
+          <p>
+            If there are inhabitants in the backward time axis, for them, it's a perfectly normal world. Objects don't float upward, and broken cups don't reassemble themselves. It only appears that time flows backward from our perspective. From their point of view, our world would look "time-reversed."
+          </p>
+          <p>
+            Whether the physics laws in the backward time axis are the same as ours (symmetric) or different (asymmetric) is unknown. However, I believe they are symmetric—that only the direction of time differs, while the same laws operate. To me, that seems more beautiful as a cosmic structure.
+          </p>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-title">Temporal Structure of the Universe (Conceptual Diagram)</div>
+          <div class="mobius-diagram">
+            <svg class="mobius-svg" viewBox="0 0 400 250" width="400" height="250">
+              <!-- Gradient definitions -->
+              <defs>
+                <linearGradient id="forwardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="backwardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Big Bang point -->
+              <circle cx="200" cy="125" r="12" fill="url(#forwardGrad)" filter="url(#glow)"/>
+              <text x="200" y="160" text-anchor="middle" fill="#9090a8" font-size="11">Big Bang</text>
+              
+              <!-- Forward time arrow (top path) -->
+              <path d="M 212 120 Q 280 80, 340 100 Q 380 115, 370 140" 
+                    stroke="url(#forwardGrad)" stroke-width="3" fill="none" 
+                    stroke-linecap="round" filter="url(#glow)"/>
+              <polygon points="375,138 365,148 368,135" fill="#667eea"/>
+              <text x="300" y="75" fill="#4a9eff" font-size="12">Forward Time Axis</text>
+              <text x="300" y="90" fill="#4a9eff" font-size="10">(Our World)</text>
+              
+              <!-- Backward time arrow (bottom path) -->
+              <path d="M 188 130 Q 120 170, 60 150 Q 20 135, 30 110" 
+                    stroke="url(#backwardGrad)" stroke-width="3" fill="none" 
+                    stroke-linecap="round" filter="url(#glow)"/>
+              <polygon points="25,112 35,102 32,115" fill="#a855f7"/>
+              <text x="100" y="190" fill="#ec4899" font-size="12">Backward Time Axis</text>
+              <text x="100" y="205" fill="#ec4899" font-size="10">(The Other World)</text>
+              
+              <!-- Connection hint (dashed) -->
+              <path d="M 370 145 Q 390 180, 350 210 Q 280 240, 200 230 Q 120 240, 50 210 Q 10 180, 30 105" 
+                    stroke="#9090a8" stroke-width="1" fill="none" 
+                    stroke-dasharray="4,4" opacity="0.4"/>
+              <text x="200" y="245" text-anchor="middle" fill="#9090a8" font-size="10">Möbius-like Reconnection?</text>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            Time expands in both directions from the Big Bang. The two worlds overlap and eventually reconnect.
+          </p>
+        </div>
+      </section>
+
+      <!-- Why this explains dark matter -->
+      <section>
+        <h2>Why This Could Explain Dark Matter</h2>
+        
+        <p>
+          Here's the main point. What if this "backward time axis world" is the true nature of dark matter?
+        </p>
+
+        <div class="comparison">
+          <div class="comparison-side forward">
+            <div class="comparison-icon">🌍</div>
+            <div class="comparison-label">Forward Time Axis (Our World)</div>
+            <div class="comparison-desc">Time flows toward the future<br>Ordinary matter exists</div>
+          </div>
+          <div class="comparison-divider">⟷</div>
+          <div class="comparison-side backward">
+            <div class="comparison-icon">🌑</div>
+            <div class="comparison-label">Backward Time Axis (The Other World)</div>
+            <div class="comparison-desc">Time flows toward the past<br>Invisible to us</div>
+          </div>
+        </div>
+
+        <p>
+          Matter existing in the backward time axis world would appear to us as—
+        </p>
+
+        <div class="interaction-grid">
+          <div class="interaction-card blocked">
+            <div class="interaction-name">
+              Electromagnetic Force
+              <span class="interaction-status">Blocked</span>
+            </div>
+            <div class="interaction-desc">Doesn't emit or absorb light. That's why it's "invisible."</div>
+          </div>
+          <div class="interaction-card blocked">
+            <div class="interaction-name">
+              Strong & Weak Forces
+              <span class="interaction-status">Blocked</span>
+            </div>
+            <div class="interaction-desc">No nuclear-level reactions. Passes right through.</div>
+          </div>
+          <div class="interaction-card active">
+            <div class="interaction-name">
+              Gravity
+              <span class="interaction-status">Connected</span>
+            </div>
+            <div class="interaction-desc">The force that warps space itself. Acts across time axes.</div>
+          </div>
+          <div class="interaction-card">
+            <div class="interaction-name">Result</div>
+            <div class="interaction-desc">"Invisible but has gravity" = matches dark matter's characteristics</div>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <h4>💡 Key Point</h4>
+          <p>
+            Dark matter might not need to be some "new unknown particle." Perhaps <strong>ordinary matter</strong> in the backward time axis world is simply being observed by us as "dark matter."
+          </p>
+        </div>
+      </section>
+
+      <!-- Dark Energy -->
+      <section>
+        <h2>Could This Also Explain Dark Energy?</h2>
+        
+        <p>
+          What's even more interesting is that this hypothesis might also explain dark energy.
+        </p>
+        <p>
+          Thinking about it mathematically (details in the collapsible section below), the backward time axis field might behave as a "<strong>phantom field</strong>" from our perspective. If so, it would have the effect of accelerating the universe's expansion.
+        </p>
+        <p>
+          In other words—
+        </p>
+
+        <div class="highlight-box">
+          <h4>Hypothesis Summary</h4>
+          <p>
+            <strong>Dark Matter</strong> = Material components in the backward time axis world<br>
+            <strong>Dark Energy</strong> = Energy field components in the backward time axis world
+          </p>
+        </div>
+
+        <p>
+          The mystery of 95% of the universe might be explained by the simple structure of "time flowing in both directions." Doesn't that seem kind of exciting?
+        </p>
+      </section>
+
+      <!-- Scientific backing -->
+      <section>
+        <h2>Just Fantasy? On Scientific Support</h2>
+        
+        <p>
+          Saying "an idea I felt in a lucid dream" might sound like pure fantasy. But actually, similar ideas are being seriously researched.
+        </p>
+
+        <div class="callout">
+          <div class="callout-icon">📚</div>
+          <div class="callout-content">
+            <p>
+              In 2018, researchers from Cambridge—Boyle, Finn, and Turok—published a model called the "CPT-Symmetric Universe." It's a theory proposing that a "mirror universe" exists where time, space, and charge are inverted across the Big Bang. It seems similar to what I felt in my dream, though honestly, I'm not a physicist, so I don't fully understand the differences between the two ideas.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          Furthermore, DESI (Dark Energy Spectroscopic Instrument) observations in 2024 suggested that dark energy might be changing over time. If dark energy isn't a "cosmological constant" but something that varies, it might be consistent with this hypothesis's predictions.
+        </p>
+
+        <div class="highlight-box">
+          <h4>🔭 Testable Prediction</h4>
+          <p>
+            If this hypothesis is correct, the dark energy equation of state parameter w should change over time, possibly entering w < −1 (the phantom regime). This should be verifiable through future cosmological observations.
+          </p>
+        </div>
+      </section>
+
+      <!-- Limitations -->
+      <section>
+        <h2>Honest Limitations</h2>
+        
+        <p>
+          Of course, this is still just an "idea" at this stage. Let me honestly note the problems.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Why Does Only Gravity Cross Time Axes?</h3>
+            <p>The premise that "electromagnetic force is blocked but gravity passes through" doesn't yet have sufficient theoretical grounding. It seems intuitively plausible, but rigorous derivation is needed.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Phantom Field Stability Problem</h3>
+            <p>The mathematically derived "phantom field" tends to be theoretically unstable. How to resolve this remains an open question.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>Quantitative Comparison with Observational Data</h3>
+            <p>This remains a qualitative discussion. Detailed comparison with specific observational data like galaxy rotation curves is still to come.</p>
+          </div>
+        </div>
+
+        <p>
+          To seriously verify this hypothesis would require detailed mathematical analysis by experts and comparison with observational data. All I can do is put the idea out there.
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section>
+        <h2>Science Born from Dreams</h2>
+        
+        <p>
+          Kekulé is said to have seen the ring structure of benzene in a dream. Ramanujan spoke of receiving formulas from a goddess. Throughout the history of science, there are many ideas born from dreams and flashes of insight.
+        </p>
+        <p>
+          I don't know if my dream is correct. But I think it's at least an interesting idea.
+        </p>
+        <p>
+          It might be full of holes. It might already be a disproven idea. But I'd find it fascinating if this idea sparked discussion among people who know more than I do.
+        </p>
+        <p>
+          Maybe—just maybe—there's something to this idea.
+        </p>
+        <p>
+          With that thought in mind, I'll practice lucid dreaming again tonight.
+        </p>
+      </section>
+
+      <!-- Technical appendix -->
+      <div class="collapsible" id="tech-details">
+        <div class="collapsible-header" onclick="toggleCollapsible('tech-details')">
+          <span class="collapsible-title">📐 Mathematical Formulation (Details)</span>
+          <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="collapsible-inner">
+            <p>For those interested, I've attempted a mathematical formulation. I'm not a physicist myself, so I asked an AI how this might be written mathematically, and this is what it suggested. Please take this as a rough reference only.</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">Action Definition</h4>
+            <p>Consider a field φ(t, x) in the forward time axis and a field ψ(τ, x) in the backward time axis. With backward time τ = −t:</p>
+            <div class="equation">
+              S = S_φ[φ, g] + S_ψ[ψ, g] + S_grav[g]
+            </div>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">Effect of Time Reversal</h4>
+            <p>When describing ψ in forward time t (ψ̃(t) = ψ(−t)), the sign of the time integral of the action is expected to flip:</p>
+            <div class="equation">
+              ∫ dτ L = −∫ dt L
+            </div>
+            <p>This gives the effective action as seen by a forward-time observer:</p>
+            <div class="equation">
+              S_ψ^{eff} = ∫ d⁴x √(−g) [ −½ (∂ψ̃)² + U(ψ̃) ]
+            </div>
+            <p>This may behave as a "phantom field" with a negative kinetic term.</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">Equations of Motion</h4>
+            <p>φ (normal field):</p>
+            <div class="equation">
+              φ̈ + 3Hφ̇ + dV/dφ = 0
+            </div>
+            <p>ψ̃ (as derived in effective theory):</p>
+            <div class="equation">
+              ψ̃̈ − 3Hψ̃̇ − dU/dψ̃ = 0
+            </div>
+            <p>Note that the friction term's sign is reversed (anti-friction). If this derivation is correct, the energy density of ψ̃ could increase with cosmic expansion.</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">Equation of State</h4>
+            <div class="equation">
+              w_ψ = (−½ ψ̃̇² − U) / (−½ ψ̃̇² + U)
+            </div>
+            <p>When potential-dominated, w → −1; when the kinetic term matters, w < −1 (phantom regime) becomes possible.</p>
+            
+            <p style="margin-top: 20px; font-size: 14px; color: var(--text-secondary);">
+              ※ These mathematical developments are based on the hypothesis and require rigorous derivation and verification.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible" id="references">
+        <div class="collapsible-header" onclick="toggleCollapsible('references')">
+          <span class="collapsible-title">📖 References & Related Research</span>
+          <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="collapsible-inner">
+            <p style="margin-top: 16px;">
+              • Boyle, L., Finn, K., & Turok, N. (2018). "CPT-Symmetric Universe." Physical Review Letters.<br><br>
+              • DESI Collaboration (2024). "DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations."<br><br>
+              • Carroll, S., Hoffman, M., & Trodden, M. (2003). "Can the dark energy equation-of-state parameter w be less than −1?"<br><br>
+              • Petit, J.-P. (1995). "The missing mass problem." Il Nuovo Cimento B. (Janus cosmological model)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="article-footer">
+        <div class="author-card">
+          <div class="author-avatar">✦</div>
+          <div class="author-info">
+            <h4>Yuzuki Sugimoto</h4>
+            <p>Exploring the universe through dreams and curiosity. Day job is something else.</p>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">Published: January 2026</p>
+          </div>
+        </div>
+
+        <div class="lang-switch">
+          <a href="index.html">🇯🇵 日本語版はこちら / Japanese Version</a>
+        </div>
+
+        <div class="share-section">
+          <h3>If You Found This Idea Interesting</h3>
+          <p>It might reach the eyes of experts</p>
+          <div class="share-buttons">
+            <a href="https://twitter.com/intent/tweet?text=A%20Cosmic%20Idea%20from%20a%20Lucid%20Dream%20%E2%80%94%20Could%20Dark%20Matter%20Be%20a%20Time-Reversed%20World?&url=https://github.com/yuzuki-sugimoto/time-reversed-universe/index.html" class="share-btn twitter">
+              <span>Share on 𝕏</span>
+            </a>
+            <a href="https://www.reddit.com/submit?url=https://github.com/yuzuki-sugimoto/time-reversed-universe/index.html&title=A%20Cosmic%20Idea%20from%20a%20Lucid%20Dream%20%E2%80%94%20Could%20Dark%20Matter%20Be%20a%20Time-Reversed%20World?" class="share-btn reddit">
+              <span>Share on Reddit</span>
+            </a>
+          </div>
+        </div>
+
+        <p style="text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 40px;">
+          © 2026 Yuzuki Sugimoto
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    function toggleCollapsible(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

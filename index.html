@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>夢の中で思いついた宇宙の仕組み ― ダークマターの正体は"逆再生の世界"かもしれない</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0a0a12;
+      --bg-card: #12121f;
+      --bg-card-hover: #1a1a2e;
+      --text-primary: #e8e8f0;
+      --text-secondary: #9090a8;
+      --accent-blue: #4a9eff;
+      --accent-purple: #a855f7;
+      --accent-pink: #ec4899;
+      --accent-cyan: #22d3ee;
+      --gradient-cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.9;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    /* Stars background */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      background: 
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 40% 70%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 50% 20%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 60% 50%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 90% 40%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 15% 60%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 25% 90%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 35% 15%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 65% 95%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 75% 25%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 85% 65%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 95% 75%, rgba(255,255,255,0.5), transparent);
+      background-size: 200% 200%;
+      animation: twinkle 20s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-title .highlight {
+      background: var(--gradient-cosmic);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards, float 2s ease-in-out infinite 1.4s;
+    }
+
+    .scroll-indicator svg {
+      width: 24px;
+      height: 24px;
+      stroke: var(--text-secondary);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Article Content */
+    article {
+      padding-bottom: 120px;
+    }
+
+    section {
+      margin-bottom: 80px;
+    }
+
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--gradient-cosmic);
+      border-radius: 2px;
+    }
+
+    p {
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    /* Dream intro card */
+    .dream-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 36px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dream-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 120px;
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      color: rgba(168, 85, 247, 0.15);
+      line-height: 1;
+    }
+
+    .dream-card p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--text-secondary);
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0;
+    }
+
+    /* Stats highlight */
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 48px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(168, 85, 247, 0.3);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      background: var(--gradient-cosmic);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* Diagram section */
+    .diagram-container {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 40px;
+      margin: 48px 0;
+    }
+
+    .diagram-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .mobius-diagram {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .mobius-svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      margin: 48px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-purple), var(--accent-cyan));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-purple);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+    }
+
+    .timeline-item h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .timeline-item p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 32px 0;
+    }
+
+    .highlight-box h4 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--accent-purple);
+      margin-bottom: 12px;
+    }
+
+    .highlight-box p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+
+    /* Note box */
+    .note-box {
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin: 32px 0;
+      font-size: 15px;
+    }
+
+    .note-box p {
+      margin-bottom: 16px;
+    }
+
+    .note-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Comparison diagram */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: center;
+      margin: 48px 0;
+    }
+
+    .comparison-side {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .comparison-side.forward {
+      border-color: rgba(74, 158, 255, 0.3);
+    }
+
+    .comparison-side.backward {
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .comparison-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .comparison-label {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .comparison-side.forward .comparison-label {
+      color: var(--accent-blue);
+    }
+
+    .comparison-side.backward .comparison-label {
+      color: var(--accent-pink);
+    }
+
+    .comparison-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .comparison-divider {
+      font-size: 24px;
+      color: var(--text-secondary);
+    }
+
+    /* Interaction diagram */
+    .interaction-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .interaction-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .interaction-card.blocked {
+      opacity: 0.6;
+    }
+
+    .interaction-card.active {
+      border-color: rgba(34, 211, 238, 0.3);
+    }
+
+    .interaction-name {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .interaction-status {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .interaction-card.blocked .interaction-status {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    .interaction-card.active .interaction-status {
+      background: rgba(34, 211, 238, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .interaction-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Callout */
+    .callout {
+      display: flex;
+      gap: 16px;
+      background: rgba(74, 158, 255, 0.08);
+      border-left: 3px solid var(--accent-blue);
+      padding: 20px 24px;
+      margin: 32px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .callout-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .callout-content {
+      font-size: 15px;
+    }
+
+    .callout-content p {
+      margin-bottom: 0;
+    }
+
+    /* Collapsible */
+    .collapsible {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      margin: 32px 0;
+      overflow: hidden;
+    }
+
+    .collapsible-header {
+      padding: 20px 24px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .collapsible-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .collapsible-title {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .collapsible-icon {
+      font-size: 18px;
+      color: var(--text-secondary);
+      transition: transform 0.3s ease;
+    }
+
+    .collapsible.open .collapsible-icon {
+      transform: rotate(180deg);
+    }
+
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .collapsible.open .collapsible-content {
+      max-height: 2000px;
+    }
+
+    .collapsible-inner {
+      padding: 0 24px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .equation {
+      font-family: 'Times New Roman', serif;
+      font-size: 16px;
+      text-align: center;
+      padding: 16px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 8px;
+      margin: 16px 0;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .article-footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 48px;
+      margin-top: 80px;
+    }
+
+    .author-card {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .author-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--gradient-cosmic);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .author-info h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .author-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    /* Share section */
+    .share-section {
+      text-align: center;
+      margin-top: 60px;
+      padding: 48px;
+      background: var(--bg-card);
+      border-radius: 16px;
+    }
+
+    .share-section h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .share-section p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .share-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .share-btn.twitter {
+      background: #1da1f2;
+      color: white;
+    }
+
+    .share-btn.twitter:hover {
+      background: #1a91da;
+      transform: translateY(-2px);
+    }
+
+    .share-btn.hatena {
+      background: #00a4de;
+      color: white;
+    }
+
+    .share-btn.hatena:hover {
+      background: #0093c4;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison-divider {
+        transform: rotate(90deg);
+      }
+      
+      .interaction-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .author-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  
+  <header class="hero">
+    <div class="container">
+      <p class="hero-label">A Thought Experiment</p>
+      <h1 class="hero-title">
+        夢の中で思いついた宇宙の仕組み<br>
+        <span class="highlight">ダークマターの正体は<br>"逆再生の世界"かもしれない</span>
+      </h1>
+      <p class="hero-subtitle">
+        明晰夢の練習をしていたら、宇宙の構造が見えた——<br>
+        というより、感じた。そんな体験から生まれた、ひとつの仮説。
+      </p>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <!-- Introduction -->
+      <section>
+        <div class="dream-card">
+          <p>
+            ビッグバンを起点として、時間が順行と逆行の両方向に流れている。<br>
+            二つの世界は重なり合っているけれど、互いに見えない。<br>
+            全体はメビウスの輪のように、どこかで繋がっている——
+          </p>
+        </div>
+        
+        <p>
+          最近、明晰夢に興味を持って練習しています。明晰夢というのは、夢の中で「あ、これは夢だ」と気づける状態のこと。気づいた瞬間から、夢の中で自由に行動できるようになるんです。
+        </p>
+        <p>
+          その夜も、意識を保ったまま眠りに落ちていきました。いつもなら空を飛んだり、好きな場所に行ったりするのですが、その日は違いました。
+        </p>
+        <p>
+          夢の中で、ふと空を見上げていました。すると視点がどんどん引いていって、気がつくと宇宙を俯瞰するような場所にいたんです。
+        </p>
+        <p>
+          そこで「見えた」というより「感じた」という方が正確かもしれません。宇宙の途方もない時間の流れ——始まりから終わりまで——が、一度に感覚として流れ込んできたような。そして、何か二重になっている、重なり合っているような感覚も。
+        </p>
+        <p>
+          目が覚めてすぐ、忘れないうちにスマホにメモしました。断片的な言葉とイメージだけ。正直なところ、最初は「不思議な夢を見たな」くらいにしか思っていませんでした。
+        </p>
+        <p>
+          でも、後から調べていくうちに気づいたんです。この夢で感じたことが、現代物理学最大の謎——<strong>ダークマター</strong>と<strong>ダークエネルギー</strong>——を説明できるかもしれない、ということに。
+        </p>
+      </section>
+
+      <!-- Background -->
+      <section>
+        <h2>宇宙の95%は、見えない</h2>
+        
+        <p>
+          まず、前提となる事実を共有させてください。私たちが「宇宙」だと思っているもの——星や銀河、私たちの体を作っている原子——これらは、宇宙全体のたった<strong>5%</strong>に過ぎないんです。
+        </p>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-number">5%</div>
+            <div class="stat-label">通常の物質<br>（私たちが見える世界）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">27%</div>
+            <div class="stat-label">ダークマター<br>（見えないが重力はある）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">68%</div>
+            <div class="stat-label">ダークエネルギー<br>（宇宙を加速膨張させる何か）</div>
+          </div>
+        </div>
+
+        <p>
+          残りの95%が何なのか、実は誰にも分かっていません。「ダーク（暗黒）」という名前は、文字通り「見えない」「正体不明」という意味なんですね。
+        </p>
+        <p>
+          ダークマターは、光を出さないし、通常の物質とぶつかることもありません。でも<strong>重力だけは持っている</strong>。銀河の回転速度や、光が曲がる様子から、「そこに何かある」ことだけは確実に分かっています。
+        </p>
+        <p>
+          見えないけれど、確かに存在する——。ここが、私の夢と繋がってくるところです。
+        </p>
+      </section>
+
+      <!-- Core Idea -->
+      <section>
+        <h2>夢で感じたこと</h2>
+        
+        <p>
+          夢の中で感じた宇宙の構造を、目覚めてから言葉にしてみました。できるだけ忠実に説明してみますね。
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>1. 時間は両方向に流れている</h3>
+            <p>ビッグバンを起点として、時間は「未来へ」だけでなく「過去へ」も流れている。私たちは順行する時間軸に住んでいるけれど、逆行する時間軸にも別の世界が存在する。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>2. 二つの世界は重なっている</h3>
+            <p>順行の世界と逆行の世界は、同じ空間に重なり合って存在している。量子力学でいう「重ね合わせ」のような状態。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>3. 互いに直接は見えない</h3>
+            <p>逆行時間軸の世界は、私たちの世界から光では見えない。でも、重力だけは互いに感じ合う。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>4. 全体はメビウスの輪のように繋がっている</h3>
+            <p>順行と逆行、二つの時間軸は最終的にどこかで再接続される。宇宙全体は、メビウスの輪のような閉じた構造をしている。</p>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <p>
+            ここで「逆再生の世界」という表現について補足させてください。
+          </p>
+          <p>
+            もし逆行時間軸に住人がいるとしたら、彼らにとってはそこが普通の世界です。物が浮かび上がったり、割れたコップが元に戻ったりはしません。私たちから見ると時間が逆向きに流れているように見える、というだけ。向こうから見れば、私たちの世界こそ「逆再生」に見えるはずです。
+          </p>
+          <p>
+            逆行時間軸の物理法則が私たちと同じ（対称的）なのか、それとも異なる（非対称的）のかは分かりません。ただ、私は対称的な世界ではないかと考えています。時間の向きが違うだけで、同じ法則が働いている——その方が、宇宙の構造として美しいと感じるからです。
+          </p>
+        </div>
+
+        <div class="diagram-container">
+          <div class="diagram-title">宇宙の時間構造（イメージ図）</div>
+          <div class="mobius-diagram">
+            <svg class="mobius-svg" viewBox="0 0 400 250" width="400" height="250">
+              <!-- Gradient definitions -->
+              <defs>
+                <linearGradient id="forwardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#4a9eff;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#667eea;stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="backwardGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Big Bang point -->
+              <circle cx="200" cy="125" r="12" fill="url(#forwardGrad)" filter="url(#glow)"/>
+              <text x="200" y="160" text-anchor="middle" fill="#9090a8" font-size="11">ビッグバン</text>
+              
+              <!-- Forward time arrow (top path) -->
+              <path d="M 212 120 Q 280 80, 340 100 Q 380 115, 370 140" 
+                    stroke="url(#forwardGrad)" stroke-width="3" fill="none" 
+                    stroke-linecap="round" filter="url(#glow)"/>
+              <polygon points="375,138 365,148 368,135" fill="#667eea"/>
+              <text x="300" y="75" fill="#4a9eff" font-size="12">順行時間軸</text>
+              <text x="300" y="90" fill="#4a9eff" font-size="10">（私たちの世界）</text>
+              
+              <!-- Backward time arrow (bottom path) -->
+              <path d="M 188 130 Q 120 170, 60 150 Q 20 135, 30 110" 
+                    stroke="url(#backwardGrad)" stroke-width="3" fill="none" 
+                    stroke-linecap="round" filter="url(#glow)"/>
+              <polygon points="25,112 35,102 32,115" fill="#a855f7"/>
+              <text x="100" y="190" fill="#ec4899" font-size="12">逆行時間軸</text>
+              <text x="100" y="205" fill="#ec4899" font-size="10">（もう一つの世界）</text>
+              
+              <!-- Connection hint (dashed) -->
+              <path d="M 370 145 Q 390 180, 350 210 Q 280 240, 200 230 Q 120 240, 50 210 Q 10 180, 30 105" 
+                    stroke="#9090a8" stroke-width="1" fill="none" 
+                    stroke-dasharray="4,4" opacity="0.4"/>
+              <text x="200" y="245" text-anchor="middle" fill="#9090a8" font-size="10">メビウス的再接続？</text>
+            </svg>
+          </div>
+          <p class="diagram-caption">
+            ビッグバンを起点に、時間が両方向へ展開する。二つの世界は重なり合い、最終的に再接続する。
+          </p>
+        </div>
+      </section>
+
+      <!-- Why this explains dark matter -->
+      <section>
+        <h2>なぜこれがダークマターを説明できるのか</h2>
+        
+        <p>
+          ここからが本題です。この「逆行時間軸の世界」が、ダークマターの正体だとしたら？
+        </p>
+
+        <div class="comparison">
+          <div class="comparison-side forward">
+            <div class="comparison-icon">🌍</div>
+            <div class="comparison-label">順行時間軸（私たちの世界）</div>
+            <div class="comparison-desc">時間が未来へ流れる<br>通常の物質が存在</div>
+          </div>
+          <div class="comparison-divider">⟷</div>
+          <div class="comparison-side backward">
+            <div class="comparison-icon">🌑</div>
+            <div class="comparison-label">逆行時間軸（もう一つの世界）</div>
+            <div class="comparison-desc">時間が過去へ流れる<br>私たちには見えない</div>
+          </div>
+        </div>
+
+        <p>
+          逆行時間軸の世界に存在する物質は、私たちの世界から見ると——
+        </p>
+
+        <div class="interaction-grid">
+          <div class="interaction-card blocked">
+            <div class="interaction-name">
+              電磁気力
+              <span class="interaction-status">遮断</span>
+            </div>
+            <div class="interaction-desc">光を出さない、吸収もしない。だから「見えない」。</div>
+          </div>
+          <div class="interaction-card blocked">
+            <div class="interaction-name">
+              強い力・弱い力
+              <span class="interaction-status">遮断</span>
+            </div>
+            <div class="interaction-desc">原子核レベルの反応も起きない。通り抜ける。</div>
+          </div>
+          <div class="interaction-card active">
+            <div class="interaction-name">
+              重力
+              <span class="interaction-status">接続</span>
+            </div>
+            <div class="interaction-desc">空間そのものを歪める力。時間軸を超えて作用する。</div>
+          </div>
+          <div class="interaction-card">
+            <div class="interaction-name">結果</div>
+            <div class="interaction-desc">「見えないけど重力だけある」＝ダークマターの特徴と一致</div>
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <h4>💡 ポイント</h4>
+          <p>
+            ダークマターが「新しい未知の粒子」である必要はないのかもしれません。逆行時間軸の世界にある<strong>普通の物質</strong>が、私たちには「ダークマター」として観測されているだけ——そんな可能性を考えています。
+          </p>
+        </div>
+      </section>
+
+      <!-- Dark Energy -->
+      <section>
+        <h2>ダークエネルギーも説明できる？</h2>
+        
+        <p>
+          さらに興味深いのは、この仮説がダークエネルギーも説明できるかもしれない、ということです。
+        </p>
+        <p>
+          数学的に考えてみると（詳細は下の折りたたみに書きました）、逆行時間軸の場は、私たちの世界から見ると「<strong>ファントム場</strong>」として振る舞う可能性があるようです。もしそうなら、宇宙の膨張を加速させる効果を持つことになります。
+        </p>
+        <p>
+          つまり——
+        </p>
+
+        <div class="highlight-box">
+          <h4>仮説のまとめ</h4>
+          <p>
+            <strong>ダークマター</strong> ＝ 逆行時間軸の世界にある物質的成分<br>
+            <strong>ダークエネルギー</strong> ＝ 逆行時間軸の世界にあるエネルギー場的成分
+          </p>
+        </div>
+
+        <p>
+          宇宙の95%の謎が、「時間が両方向に流れている」というシンプルな構造から説明できるかもしれない。そう考えると、少しワクワクしませんか？
+        </p>
+      </section>
+
+      <!-- Scientific backing -->
+      <section>
+        <h2>これは妄想？——科学的な裏付けについて</h2>
+        
+        <p>
+          「明晰夢で感じたアイデア」と言うと、ただの妄想に聞こえるかもしれません。でも実は、似たようなアイデアは真面目に研究されているんです。
+        </p>
+
+        <div class="callout">
+          <div class="callout-icon">📚</div>
+          <div class="callout-content">
+            <p>
+              2018年、ケンブリッジ大学のBoyle、Finn、Turokらが「CPT対称宇宙」というモデルを発表しました。ビッグバンを境に、時間・空間・電荷が反転した「鏡像宇宙」が存在するという理論です。私の夢で感じたことと似ている気がしますが、正直なところ、私は物理学の門外漢なので、両者の違いはよくわかりません。
+            </p>
+          </div>
+        </div>
+
+        <p>
+          さらに、2024年のDESI（Dark Energy Spectroscopic Instrument）の観測では、ダークエネルギーが時間とともに変化している可能性が示唆されました。もしダークエネルギーが「宇宙定数」ではなく変化するものなら、この仮説の予測と整合的かもしれません。
+        </p>
+
+        <div class="highlight-box">
+          <h4>🔭 検証可能な予測</h4>
+          <p>
+            この仮説が正しければ、ダークエネルギーの状態方程式パラメータ w は時間とともに変化し、場合によっては w < −1 （ファントム領域）に入る可能性があります。これは今後の宇宙観測で検証できるはずです。
+          </p>
+        </div>
+      </section>
+
+      <!-- Limitations -->
+      <section>
+        <h2>正直な限界</h2>
+        
+        <p>
+          もちろん、これはまだ「アイデア」の段階です。正直に、問題点も書いておきますね。
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>なぜ重力だけが時間軸を超えるのか</h3>
+            <p>「電磁力は遮断されるが重力は通る」という設定に、まだ十分な理論的根拠がありません。直感的にはもっともらしいのですが、厳密な導出が必要です。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>ファントム場の安定性問題</h3>
+            <p>数学的に導出される「ファントム場」は、理論的に不安定になりやすい性質があります。これをどう解決するかは未解決の課題です。</p>
+          </div>
+          <div class="timeline-item">
+            <h3>観測データとの定量的比較</h3>
+            <p>定性的な議論に留まっており、銀河の回転曲線など具体的な観測データとの詳細な比較はこれからです。</p>
+          </div>
+        </div>
+
+        <p>
+          この仮説を本気で検証するには、専門家による詳細な数学的解析と、観測データとの比較が必要です。私にできるのは、アイデアを世に出すところまで。
+        </p>
+      </section>
+
+      <!-- Conclusion -->
+      <section>
+        <h2>夢から始まる科学</h2>
+        
+        <p>
+          ケクレはベンゼンの環状構造を夢で見たといいます。ラマヌジャンは女神から数式を授かったと語りました。科学の歴史には、夢やひらめきから生まれたアイデアが少なくないんですよね。
+        </p>
+        <p>
+          私の夢が正しいかどうかは分かりません。でも、少なくとも面白いアイデアではあるんじゃないかな、と思っています。
+        </p>
+        <p>
+          穴だらけかもしれないし、既に否定されているアイデアかもしれません。でも、このアイデアについて詳しい方々の間で議論が生まれたら面白いな、と思っています。
+        </p>
+        <p>
+          もしかしたら——本当に、もしかしたら——このアイデアには何かあるのかもしれない。
+        </p>
+        <p>
+          そんなことを考えながら、今夜もまた、明晰夢の練習をしてみようと思います。
+        </p>
+      </section>
+
+      <!-- Technical appendix -->
+      <div class="collapsible" id="tech-details">
+        <div class="collapsible-header" onclick="toggleCollapsible('tech-details')">
+          <span class="collapsible-title">📐 数式による定式化（詳細）</span>
+          <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="collapsible-inner">
+            <p>興味のある方向けに、数学的な定式化を試みました。私自身は物理学の門外漢なので、「数学的にどう書けるか」をAIに聞いてみたところ、こんな形になるかもしれないと言われました。あくまで参考程度にご覧ください。</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">作用の定義</h4>
+            <p>順行時間軸の場 φ(t, x) と逆行時間軸の場 ψ(τ, x) を考えます。逆行時間 τ = −t として：</p>
+            <div class="equation">
+              S = S_φ[φ, g] + S_ψ[ψ, g] + S_grav[g]
+            </div>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">時間反転の効果</h4>
+            <p>ψ を順行時間 t で記述すると（ψ̃(t) = ψ(−t)）、作用の時間積分で符号が反転すると考えられます：</p>
+            <div class="equation">
+              ∫ dτ L = −∫ dt L
+            </div>
+            <p>これにより、順行観測者から見た有効作用は：</p>
+            <div class="equation">
+              S_ψ^{eff} = ∫ d⁴x √(−g) [ −½ (∂ψ̃)² + U(ψ̃) ]
+            </div>
+            <p>負の運動項を持つ「ファントム場」として振る舞う可能性があります。</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">運動方程式</h4>
+            <p>φ（通常の場）:</p>
+            <div class="equation">
+              φ̈ + 3Hφ̇ + dV/dφ = 0
+            </div>
+            <p>ψ̃（有効理論として導出した場合）:</p>
+            <div class="equation">
+              ψ̃̈ − 3Hψ̃̇ − dU/dψ̃ = 0
+            </div>
+            <p>摩擦項の符号が反転（反摩擦）していることに注目してください。もしこの導出が正しければ、ψ̃ のエネルギー密度は宇宙膨張とともに増大しうることになります。</p>
+            
+            <h4 style="margin-top: 20px; font-size: 16px;">状態方程式</h4>
+            <div class="equation">
+              w_ψ = (−½ ψ̃̇² − U) / (−½ ψ̃̇² + U)
+            </div>
+            <p>ポテンシャル優勢で w → −1、運動項が効くと w < −1（ファントム領域）となりえます。</p>
+            
+            <p style="margin-top: 20px; font-size: 14px; color: var(--text-secondary);">
+              ※ これらの数式展開は仮説に基づくものであり、厳密な導出や検証はこれからの課題です。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="collapsible" id="references">
+        <div class="collapsible-header" onclick="toggleCollapsible('references')">
+          <span class="collapsible-title">📖 参考文献・関連研究</span>
+          <span class="collapsible-icon">▼</span>
+        </div>
+        <div class="collapsible-content">
+          <div class="collapsible-inner">
+            <p style="margin-top: 16px;">
+              • Boyle, L., Finn, K., & Turok, N. (2018). "CPT-Symmetric Universe." Physical Review Letters.<br><br>
+              • DESI Collaboration (2024). "DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations."<br><br>
+              • Carroll, S., Hoffman, M., & Trodden, M. (2003). "Can the dark energy equation-of-state parameter w be less than −1?"<br><br>
+              • Petit, J.-P. (1995). "The missing mass problem." Il Nuovo Cimento B. (Janus cosmological model)
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="article-footer">
+        <div class="author-card">
+          <div class="author-avatar">✦</div>
+          <div class="author-info">
+            <h4>Yuzuki Sugimoto</h4>
+            <p>夢と好奇心で宇宙を考える人。本業は別にあります。</p>
+            <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">Published: January 2026</p>
+          </div>
+        </div>
+
+        <div class="lang-switch">
+          <a href="en.html">🌐 English Version</a>
+        </div>
+
+        <div class="share-section">
+          <h3>このアイデア、面白いと思ったら</h3>
+          <p>専門家の目に届くかもしれません</p>
+          <div class="share-buttons">
+            <a href="https://twitter.com/intent/tweet?text=夢の中で思いついた宇宙の仕組み——ダークマターの正体は「逆再生の世界」かもしれない&url=https://github.com/yuzuki-sugimoto/time-reversed-universe/index.html" class="share-btn twitter">
+              <span>𝕏 でシェア</span>
+            </a>
+            <a href="https://b.hatena.ne.jp/entry/https://github.com/yuzuki-sugimoto/time-reversed-universe/index.html" class="share-btn hatena">
+              <span>はてブ</span>
+            </a>
+          </div>
+        </div>
+
+        <p style="text-align: center; font-size: 12px; color: var(--text-secondary); margin-top: 40px;">
+          © 2026 Yuzuki Sugimoto
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    function toggleCollapsible(id) {
+      const element = document.getElementById(id);
+      element.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
